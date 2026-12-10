@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $a\\in\\mathbb C^n$ with $a\\ne0$ and $b\\in\\mathbb R$, let\n$$\nH(a,b)=\\left\\{x\\in\\mathbb C^n:\\operatorname{Re}\\Bigl(\\sum_{i=1}^n\\overline{a_i}\\,x_i\\Bigr)\\ge b\\right\\}.\n$$",
+      "id": "complex-half-space",
+      "lean_fragment": "def jp2025HalfSpace {n : ℕ} (a : Fin n → ℂ) (b : ℝ) : Set (Fin n → ℂ) :=\n  {x | b ≤ (∑ i : Fin n, star (a i) * x i).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polyhedron is an intersection of $m\\ge1$ such half-spaces",
+      "id": "finite-polyhedron",
+      "lean_fragment": "def jp2025IsPolyhedron {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  ∃ (m : ℕ) (_ : 0 < m) (a : Fin m → Fin n → ℂ) (b : Fin m → ℝ),\n    (∀ k : Fin m, a k ≠ 0) ∧\n      K = {x | ∀ k : Fin m, x ∈ jp2025HalfSpace (a k) (b k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a polytope is a bounded polyhedron",
+      "id": "bounded-polytope",
+      "lean_fragment": "def jp2025IsPolytope {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  jp2025IsPolyhedron K ∧ Bornology.IsBounded K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a polyhedral cone is such an intersection with every $b=0$.",
+      "id": "homogeneous-polyhedral-cone",
+      "lean_fragment": "def jp2025IsPolyhedralCone {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  ∃ (m : ℕ) (_ : 0 < m) (a : Fin m → Fin n → ℂ),\n    (∀ k : Fin m, a k ≠ 0) ∧\n      K = {x | ∀ k : Fin m, x ∈ jp2025HalfSpace (a k) 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an invertible complex $n\\times n$ matrix $S$ and $x\\in\\mathbb C^n$, write $M_x=SD_xS^{-1}$, where $D_x=\\operatorname{diag}(x_1,\\ldots,x_n)$. The Perron spectracone and spectratope of $S$ are\n$$\n\\mathcal C(S)=\\{x\\in\\mathbb C^n:M_x\\ge0\\},\\qquad\n\\mathcal P(S)=\\{x\\in\\mathcal C(S):M_x e=e\\},\n$$\nwhere $e$ is the all-ones vector and $M_x\\ge0$ means that every entry is real and nonnegative.",
+      "id": "spectral-regions",
+      "lean_fragment": "noncomputable def jp2025Spectracone {n : ℕ}\n    (S : Matrix (Fin n) (Fin n) ℂ) : Set (Fin n → ℂ) :=\n  {x | ∀ (i : Fin n) (j : Fin n),\n    (0 : ℂ) ≤ (S * Matrix.diagonal x * S⁻¹) i j}\n\nnoncomputable def jp2025Spectratope {n : ℕ}\n    (S : Matrix (Fin n) (Fin n) ℂ) : Set (Fin n → ℂ) :=\n  {x | x ∈ jp2025Spectracone S ∧\n    (S * Matrix.diagonal x * S⁻¹).mulVec (1 : Fin n → ℂ) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be any positive integer and $K\\subseteq\\mathbb C^n$ be closed under the Hadamard product $x\\circ y=(x_i y_i)_{i=1}^n$. Do both assertions hold?",
+      "id": "dimension-and-hadamard-closure",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (K : Set (Fin n → ℂ)),\n    ((jp2025IsPolyhedralCone K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectracone S) ∧\n     (jp2025IsPolytope K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectratope S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. If $K$ is a polyhedral cone, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal C(S)$.",
+      "id": "cone-converse",
+      "lean_fragment": "jp2025IsPolyhedralCone K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectracone S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $K$ is a polytope, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal P(S)$.",
+      "id": "polytope-converse",
+      "lean_fragment": "(jp2025IsPolytope K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectratope S))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target captures both affirmative converses as one proposition universally quantified over positive dimensions and complex vector subsets. The fixed TrureTuring declaration refutes the conjunction through an order-three cone. The independent polytope converse has no separate settlement in the supplied Lean evidence.",
+      "credit": "Charles R. Johnson and Pietro Paparella pose Question 9.1 in arXiv:2409.07682v4, §9, p. 27, dated 31 July 2025. Definitions are in §2, §3.1 and Definition 4.1. The later formalized refutation is credited to TrureTuring at revision b253d330cf4d798996da941c53ba792e34f46e40, result at lines 498–502.",
+      "motivation": "The paper develops spectral regions of a single invertible complex diagonalizer for the diagonalizable nonnegative inverse eigenvalue problem. Theorems 4.4 and 4.6 establish that these regions are Hadamard-closed polyhedral cones or polytopes. Question 9.1 asks whether the resulting geometric and multiplicative conditions also suffice for exact representation.",
+      "statement": "For an invertible complex $n\\times n$ matrix $S$ and $x\\in\\mathbb C^n$, write $M_x=SD_xS^{-1}$, where $D_x=\\operatorname{diag}(x_1,\\ldots,x_n)$. The Perron spectracone and spectratope of $S$ are\n$$\n\\mathcal C(S)=\\{x\\in\\mathbb C^n:M_x\\ge0\\},\\qquad\n\\mathcal P(S)=\\{x\\in\\mathcal C(S):M_x e=e\\},\n$$\nwhere $e$ is the all-ones vector and $M_x\\ge0$ means that every entry is real and nonnegative.\n\nLet $n$ be any positive integer and $K\\subseteq\\mathbb C^n$ be closed under the Hadamard product $x\\circ y=(x_i y_i)_{i=1}^n$. Do both assertions hold?\n\n1. If $K$ is a polyhedral cone, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal C(S)$.\n2. If $K$ is a polytope, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal P(S)$.",
+      "title": "Johnson–Paparella Question 9.1 on Hadamard-closed cones and polytopes"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对任意正整数维数和复向量子集，完整表述锥与多胞体两个逆命题的合取。固定 TrureTuring 声明用三维锥反例否证该合取。现有 Lean 证据尚未单独解决多胞体分支。",
+      "credit": "Charles R. Johnson 与 Pietro Paparella 在 2025 年 7 月 31 日的 arXiv:2409.07682v4 第 9 节第 27 页提出第 9.1 题，定义见第 2 节、第 3.1 节和定义 4.1。后续形式化否证归于 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 中第 498 至 502 行的 result 声明。",
+      "motivation": "论文研究单个可逆复矩阵对应的可行谱集，以推进可对角化的非负逆特征值问题。定理 4.4 和 4.6 给出谱锥、谱多胞体的多面性与 Hadamard 乘积封闭性，第 9.1 题询问这些条件是否也足以保证精确表示。",
+      "statement": "给定可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 和 $x\\in\\mathbb C^n$，记 $M_x=SD_xS^{-1}$，其中 $D_x=\\operatorname{diag}(x_1,\\ldots,x_n)$。$S$ 的 Perron 谱锥和谱多胞体分别为\n$$\n\\mathcal C(S)=\\{x\\in\\mathbb C^n:M_x\\ge0\\},\\qquad\n\\mathcal P(S)=\\{x\\in\\mathcal C(S):M_x e=e\\},\n$$\n其中 $e$ 是全一向量，$M_x\\ge0$ 表示每个矩阵元都是非负实数。\n\n设 $n$ 为任意正整数，$K\\subseteq\\mathbb C^n$ 在 Hadamard 乘积 $x\\circ y=(x_i y_i)_{i=1}^n$ 下封闭。以下两个断言是否都成立？\n\n1. 若 $K$ 是多面锥，则存在可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 使得 $K=\\mathcal C(S)$。\n2. 若 $K$ 是多胞体，则存在可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 使得 $K=\\mathcal P(S)$。",
+      "title": "Hadamard 乘积下封闭的多面锥与多胞体（Johnson–Paparella 第 9.1 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004152-9A16-JohnsonPaparellaQ91HadamardPolyhedra",
+  "review_scope": {
+    "boundary_cases": "The source positive-integer convention excludes dimension zero and makes the finite-intersection count positive. Nonzero normals and weak inequalities preserve closed half-spaces and allow lower-dimensional sets. Both branches retain the original domain and exact equality.",
+    "correspondence": {
+      "conclusion": "Each implication asks for existence of an invertible complex matrix of the same square size with exact equality to the corresponding spectral region. For the polytope region, the row-stochastic equation accompanies entrywise nonnegativity.",
+      "correspondence": "The frozen English statement and assumptions exactly occur in README.md and agree with the decoded publication. The bilingual content gives the same conditions, and each of the two conclusions is present in wishpool_target_prop.",
+      "definitions": "Section 2 on positive natural sizes, complex vectors, diagonal matrices, Hadamard multiplication and nonnegativity, §3.1 on real half-spaces and polyhedral regions, and Definition 4.1 on both spectral regions are implemented by the checked Lean definitions.",
+      "hypotheses": "The domain is any positive dimension and any subset of its complex coordinate space. Each branch assumes the corresponding polyhedral property and pairwise coordinatewise multiplicative closure. Each defining half-space has nonzero normal and real offset.",
+      "reviewer": "site-review-W0Ih78OcRNZKT2dobPrwD8jofjGwvDXmJIaMfP27nxY",
+      "scope": "The fixed target is an open-question registration for the conjunction of the affirmative converses in arXiv v4. The fixed upstream refutation establishes its negation via the cone branch. Conjecture 9.2 is a distinct question.",
+      "source_statement": "The original Question 9.1 asks the two converses together in parenthetical notation immediately after the forward results, in §9, p. 27 of the fixed arXiv v4 text. Both affirmative branches are included in the frozen statement."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Complex.Order and Mathlib.LinearAlgebra.Matrix.NonsingularInverse. Its seven declarations agree with the pinned upstream definitions and claim after renaming. The fixed source review covers their mathematical meaning, with elaboration and proof verification delegated to the service and topic CI.",
+    "domains": "Lean natural n is restricted to 0 < n, finite complex coordinates are Fin n → ℂ, square diagonalizers are Matrix (Fin n) (Fin n) ℂ, and affine offsets are real. The underlying complex space is interpreted as a real normed vector space for the geometry.",
+    "nonvacuity": "The source geometric predicates have concrete instances without any strengthened premise. The upstream refutation uses an explicit nonempty Hadamard-closed polyhedral cone in three complex coordinates, and the all-ones singleton gives a Hadamard-closed polytope.",
+    "preparer": "site-publication-f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
+    "reviewer": "site-review-W0Ih78OcRNZKT2dobPrwD8jofjGwvDXmJIaMfP27nxY",
+    "source_sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40",
+    "target_digest": "808522677638034277a414f700149ddf33a37b6bdc1ba6eb6b76619d20ffac46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles R. Johnson",
+      "Pietro Paparella"
+    ],
+    "locator": "arXiv:2409.07682v4, §9, p. 27, Question 9.1, immediately after the lead-in citing Theorems 4.4 and 4.6. See also §3.1, p. 5, and Definition 4.1(i)–(ii), p. 10.",
+    "path": "README.md",
+    "prior_credit": "Johnson and Paparella posed both converses in Question 9.1. Their Theorems 4.4 and 4.6 prove the forward implications. TrureTuring later formalized a three-coordinate counterexample to the cone converse, thereby refuting the conjunction.",
+    "revision": "f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
+    "sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40"
+  },
+  "source_digest": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40",
+  "sources": {
+    "README.md": {
+      "sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\n\nopen scoped BigOperators ComplexOrder\n\ndef jp2025HalfSpace {n : ℕ} (a : Fin n → ℂ) (b : ℝ) : Set (Fin n → ℂ) :=\n  {x | b ≤ (∑ i : Fin n, star (a i) * x i).re}\n\ndef jp2025IsPolyhedron {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  ∃ (m : ℕ) (_ : 0 < m) (a : Fin m → Fin n → ℂ) (b : Fin m → ℝ),\n    (∀ k : Fin m, a k ≠ 0) ∧\n      K = {x | ∀ k : Fin m, x ∈ jp2025HalfSpace (a k) (b k)}\n\ndef jp2025IsPolytope {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  jp2025IsPolyhedron K ∧ Bornology.IsBounded K\n\ndef jp2025IsPolyhedralCone {n : ℕ} (K : Set (Fin n → ℂ)) : Prop :=\n  ∃ (m : ℕ) (_ : 0 < m) (a : Fin m → Fin n → ℂ),\n    (∀ k : Fin m, a k ≠ 0) ∧\n      K = {x | ∀ k : Fin m, x ∈ jp2025HalfSpace (a k) 0}\n\nnoncomputable def jp2025Spectracone {n : ℕ}\n    (S : Matrix (Fin n) (Fin n) ℂ) : Set (Fin n → ℂ) :=\n  {x | ∀ (i : Fin n) (j : Fin n),\n    (0 : ℂ) ≤ (S * Matrix.diagonal x * S⁻¹) i j}\n\nnoncomputable def jp2025Spectratope {n : ℕ}\n    (S : Matrix (Fin n) (Fin n) ℂ) : Set (Fin n → ℂ) :=\n  {x | x ∈ jp2025Spectracone S ∧\n    (S * Matrix.diagonal x * S⁻¹).mulVec (1 : Fin n → ℂ) = 1}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (K : Set (Fin n → ℂ)),\n    ((jp2025IsPolyhedralCone K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectracone S) ∧\n     (jp2025IsPolytope K →\n      (∀ (x : Fin n → ℂ) (y : Fin n → ℂ), x ∈ K → y ∈ K → x * y ∈ K) →\n      ∃ (S : Matrix (Fin n) (Fin n) ℂ), S.det ≠ 0 ∧ K = jp2025Spectratope S))\n",
+    "state": "preparing",
+    "target_digest": "808522677638034277a414f700149ddf33a37b6bdc1ba6eb6b76619d20ffac46"
+  },
+  "target_id": "proposition"
+}
