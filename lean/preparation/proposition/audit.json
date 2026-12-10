@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality is weak, so all points on the boundary hyperplane are included. Zero offset gives the homogeneous half-space.",
+      "clause": "complex-half-space",
+      "conclusion": "The set comprehension imposes b ≤ Re of the pairing, exactly the displayed inequality with its sides reversed.",
+      "definitions": "Paper §2, p. 3 defines the Hermitian pairing and §3.1, p. 5 uses its real part. Lean star conjugates each normal coordinate, the sum pairs it with x, and .re takes the real part.",
+      "dependencies": "Mathlib supplies finite sums, complex star and real part. The positive size and nonzero normals are enforced by the relevant surrounding predicates.",
+      "hypotheses": "The frozen assumptions require a nonzero normal and real offset. The constructors for the polyhedron and polyhedral cone enforce the nonzero-normal condition on each indexed a k.",
+      "nonvacuity": "For a nonzero normal the real linear functional is nonzero and defines a genuine closed half-space in the real vector space underlying the complex coordinates.",
+      "quantifiers": "The normal a ranges over all n-coordinate complex vectors and b over real numbers. Membership ranges over every complex vector x.",
+      "scope_and_credit": "Johnson and Paparella define this half-space in §3.1, p. 5. The target preserves the real geometry on complex vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper defines N as positive in §2, p. 3. The explicit condition 0 < m accounts for this convention. Weak inequalities retain all boundaries.",
+      "clause": "finite-polyhedron",
+      "conclusion": "K must equal the set of vectors satisfying every indexed half-space. This is exact equality with their intersection.",
+      "definitions": "The source §3.1, p. 5 expresses a finite intersection from k = 1 to m. Fin m enumerates these same m half-spaces using Lean indices.",
+      "dependencies": "The predicate calls jp2025HalfSpace, whose real Hermitian pairing and inequality have been checked against the paper.",
+      "hypotheses": "The normal at each index is nonzero, the offset is real, and the ambient set is an arbitrary subset of the fixed complex vector space.",
+      "nonvacuity": "The predicate permits ordinary nonempty polyhedra and also permits inconsistent systems as the literal intersection definition allows.",
+      "quantifiers": "There exist a positive finite count m and families of m complex normals and real offsets. Every index k is subject to the nonzero condition and membership test.",
+      "scope_and_credit": "This clause records the definition in §3.1, p. 5 rather than a representation theorem. The affine offsets remain arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bounded lower-dimensional polyhedra, including singletons, fall within the stated definition. The predicate uses the source finite-intersection convention.",
+      "clause": "bounded-polytope",
+      "conclusion": "The conjunction in jp2025IsPolytope makes precisely these two properties the defining predicate used by the polytope converse.",
+      "definitions": "The paper §3.1 defines a polytope as a bounded polyhedron. Bornology.IsBounded is boundedness for the standard normed complex finite product.",
+      "dependencies": "jp2025IsPolyhedron supplies the finite-intersection definition, and Mathlib boundedness on Fin n → ℂ supplies the metric condition.",
+      "hypotheses": "Both polyhedron membership and boundedness are required, with the normal-vector conditions inherited from jp2025IsPolyhedron.",
+      "nonvacuity": "Singleton polyhedra provide examples in positive finite dimension, so the bounded polyhedron hypothesis has actual instances.",
+      "quantifiers": "The predicate applies to any K in the same complex coordinate space and inherits the existential finite system of defining inequalities.",
+      "scope_and_credit": "The definition is attributable to Johnson and Paparella in §3.1, p. 5. It is the hypothesis in the independent polytope branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Homogeneous inequalities include zero and allow lower-dimensional cones. The source definition requires neither pointedness nor full dimension.",
+      "clause": "homogeneous-polyhedral-cone",
+      "conclusion": "K equals the intersection of the homogeneous closed half-spaces, with no extra geometric restriction on K.",
+      "definitions": "Section 3.1, p. 5 defines a polyhedral cone by intersection of H(a_k). The target substitutes zero for the real offset in each half-space.",
+      "dependencies": "jp2025HalfSpace supplies the real-part pairing and closed inequality. The source definition is implemented using the finite-index family.",
+      "hypotheses": "The hypotheses for the defining intersection are the finite positive count and nonzero normals. Homogeneity is encoded by the literal zero offset.",
+      "nonvacuity": "Each homogeneous inequality contains the zero vector, and ordinary homogeneous half-spaces are examples of the predicate.",
+      "quantifiers": "There exist m positive and a family of m complex normals. Every indexed normal is nonzero and every vector of K satisfies the indexed homogeneous inequalities.",
+      "scope_and_credit": "The source definition is §3.1, p. 5. This is the geometric predicate instantiated by the known cone refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order includes entries equal to zero, and ComplexOrder requires imaginary part zero. The stochastic equation uses every row, including in dimension one.",
+      "clause": "spectral-regions",
+      "conclusion": "The first Lean set requires each complex entry to be nonnegative. The second requires membership in that set and multiplication by the all-ones vector to yield the all-ones vector.",
+      "definitions": "Definition 4.1(i)–(ii), p. 10 gives M_x = S D_x S inverse, C(S) by entrywise nonnegativity, and P(S) by the added equation M_x e = e. ComplexOrder implements the source real nonnegativity.",
+      "dependencies": "Mathlib Matrix.diagonal, nonsingular inverse, scoped ComplexOrder and mulVec are used. The determinant premise in the conclusions activates the actual matrix inverse.",
+      "hypotheses": "The source assumes S ∈ GL_n(C). The two conclusions require S.det ≠ 0, precisely the nonsingularity assumption for a square complex matrix.",
+      "nonvacuity": "As the paper observes in Theorem 4.4, the all-ones spectrum produces the identity for an invertible diagonalizer and lies in both sets.",
+      "quantifiers": "For a same-size invertible complex S the definitions quantify membership over x in C^n. The spectracone condition quantifies every row and column index.",
+      "scope_and_credit": "Johnson and Paparella give these exact complex-matrix definitions in Definition 4.1. The earlier spectratope definitions discussed in Remark 4.2 are covered by this version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is included. The question imposes no requirement that K contain the multiplicative identity or lie in a prescribed spectral region.",
+      "clause": "dimension-and-hadamard-closure",
+      "conclusion": "The question is encoded as the conjunction of the two affirmative implications. A proof establishes both, and a refutation of either branch refutes the conjunction.",
+      "definitions": "Section 2, pp. 3–4 defines positive natural size and Hadamard multiplication of coordinates. Pointwise multiplication for Fin n → ℂ is precisely this operation.",
+      "dependencies": "The two geometric predicates and the two spectral-set definitions encode the paper vocabulary. Pointwise multiplication uses the ordinary Pi-type multiplication.",
+      "hypotheses": "Closure requires that any pair of vectors in K has product in K. Both branches independently use that premise with the relevant geometric predicate.",
+      "nonvacuity": "The hypotheses are meaningful for homogeneous cones and bounded polyhedra. The recorded upstream result uses an actual Hadamard-closed cone in size three.",
+      "quantifiers": "The outer ∀ ranges over every positive natural n and every set K of functions Fin n → ℂ. Each branch universally quantifies x and y belonging to K.",
+      "scope_and_credit": "Question 9.1, p. 27 places both converse questions after Theorems 4.4 and 4.6. The archive records their conjunction as the fixed proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive sizes are retained and the matrix entries are allowed to be complex. The use of equality preserves the requirement of exact representation.",
+      "clause": "cone-converse",
+      "conclusion": "The first branch concludes existence of a square complex matrix with nonzero determinant and equality of K to its entire spectracone.",
+      "definitions": "jp2025IsPolyhedralCone expresses the paper homogeneous half-space intersection. jp2025Spectracone expresses the full set C(S) of entrywise nonnegative similarities.",
+      "dependencies": "The statement uses the checked cone and spectracone definitions and pointwise multiplication. Theorem 4.4 and Theorem 4.6 establish the forward direction in the source.",
+      "hypotheses": "The two antecedents are polyhedral cone and closure under the Hadamard product. No assumption of irreducibility, nontriviality or containing e occurs in the question.",
+      "nonvacuity": "The fixed TrureTuring declaration applies this branch at n = 3 to complexCone with explicitly established polyhedrality and multiplicative closure.",
+      "quantifiers": "For each fixed positive n and arbitrary K, the implication has a universal pairwise closure premise and an existential matrix S of that same square size.",
+      "scope_and_credit": "Johnson and Paparella ask this converse in Question 9.1. The pinned TrureTuring result refutes it, which also settles the negated conjunction. The source version poses the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension is positive and the paper definition permits bounded lower-dimensional polyhedra. The separate existential S may be chosen for this branch.",
+      "clause": "polytope-converse",
+      "conclusion": "The second implication concludes exact equality with P(S) for an invertible complex matrix, so both nonnegativity and row stochasticity are imposed.",
+      "definitions": "jp2025IsPolytope means bounded polyhedron, and jp2025Spectratope means membership in the spectracone together with the row-stochastic equation.",
+      "dependencies": "The branch uses the finite-intersection boundedness predicate and the matrix-vector equation in jp2025Spectratope. The source forward statements are Theorems 4.4 and 4.6.",
+      "hypotheses": "The antecedents are polytope and Hadamard closure, exactly the parenthetical polytope case of Question 9.1.",
+      "nonvacuity": "A singleton consisting of the all-ones vector is a bounded polyhedron and Hadamard-closed, so the geometric and closure premises have examples.",
+      "quantifiers": "For each fixed positive n and arbitrary K, the second implication universally tests closure of every pair and existentially requires an invertible n-square complex S.",
+      "scope_and_credit": "Question 9.1 asks this independent parenthetical converse. The supplied upstream declaration settles the conjunction via the cone branch, and the separate polytope converse remains outside the supplied Lean settlement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55cb500eceae98993af67c59eb617af2a72fb72422e250815e62d4deada3dd4f",
+  "repository": "lean4human/L4H-20261210-004152-9A16-JohnsonPaparellaQ91HadamardPolyhedra",
+  "reviewer_operation": "site-review-W0Ih78OcRNZKT2dobPrwD8jofjGwvDXmJIaMfP27nxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper at §9, p. 27 explicitly asks both converses in Question 9.1 after Theorems 4.4 and 4.6. Reading §2, §3.1 and Definition 4.1 supplies the full positive-dimensional complex domain, the real half-space and boundedness conventions, Hadamard closure, nonsingularity, entrywise real nonnegativity and the row-stochastic equation. All these conditions and both exact-equality conclusions occur in the frozen README and Lean target. The decoded Chinese and English publication agrees with those conditions. The source version poses this question and the supplied later formalization negates the same conjunction. Conjecture 9.2 concerns a different normalized stochastic spectrum region.",
+  "source_digest": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40",
+  "target_id": "proposition"
+}
