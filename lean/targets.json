@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004152-9A16-JohnsonPaparellaQ91HadamardPolyhedra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an invertible complex $n\\times n$ matrix $S$ and $x\\in\\mathbb C^n$, write $M_x=SD_xS^{-1}$, where $D_x=\\operatorname{diag}(x_1,\\ldots,x_n)$. The Perron spectracone and spectratope of $S$ are\n$$\n\\mathcal C(S)=\\{x\\in\\mathbb C^n:M_x\\ge0\\},\\qquad\n\\mathcal P(S)=\\{x\\in\\mathcal C(S):M_x e=e\\},\n$$\nwhere $e$ is the all-ones vector and $M_x\\ge0$ means that every entry is real and nonnegative.\n\nLet $n$ be any positive integer and $K\\subseteq\\mathbb C^n$ be closed under the Hadamard product $x\\circ y=(x_i y_i)_{i=1}^n$. Do both assertions hold?\n\n1. If $K$ is a polyhedral cone, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal C(S)$.\n2. If $K$ is a polytope, there exists an invertible complex $n\\times n$ matrix $S$ with $K=\\mathcal P(S)$.",
+          "title": "Johnson–Paparella Question 9.1 on Hadamard-closed cones and polytopes",
+          "value": "The question asks whether polyhedrality and closure under coordinatewise multiplication characterize the feasible spectra of a single complex diagonalizer, with row stochasticity imposed in the polytope case."
+        },
+        "zh": {
+          "statement": "给定可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 和 $x\\in\\mathbb C^n$，记 $M_x=SD_xS^{-1}$，其中 $D_x=\\operatorname{diag}(x_1,\\ldots,x_n)$。$S$ 的 Perron 谱锥和谱多胞体分别为\n$$\n\\mathcal C(S)=\\{x\\in\\mathbb C^n:M_x\\ge0\\},\\qquad\n\\mathcal P(S)=\\{x\\in\\mathcal C(S):M_x e=e\\},\n$$\n其中 $e$ 是全一向量，$M_x\\ge0$ 表示每个矩阵元都是非负实数。\n\n设 $n$ 为任意正整数，$K\\subseteq\\mathbb C^n$ 在 Hadamard 乘积 $x\\circ y=(x_i y_i)_{i=1}^n$ 下封闭。以下两个断言是否都成立？\n\n1. 若 $K$ 是多面锥，则存在可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 使得 $K=\\mathcal C(S)$。\n2. 若 $K$ 是多胞体，则存在可逆复矩阵 $S\\in\\mathbb C^{n\\times n}$ 使得 $K=\\mathcal P(S)$。",
+          "title": "Hadamard 乘积下封闭的多面锥与多胞体（Johnson–Paparella 第 9.1 题）",
+          "value": "该问题考察多面性与逐坐标乘法的封闭性能否刻画由同一个复矩阵对角化所得到的可行谱集。多胞体情形还要求所得矩阵为行随机矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles R. Johnson",
+          "Pietro Paparella"
+        ],
+        "locator": "arXiv:2409.07682v4, §9, p. 27, Question 9.1, immediately after the lead-in citing Theorems 4.4 and 4.6. See also §3.1, p. 5, and Definition 4.1(i)–(ii), p. 10.",
+        "path": "README.md",
+        "prior_credit": "Johnson and Paparella posed both converses in Question 9.1. Their Theorems 4.4 and 4.6 prove the forward implications. TrureTuring later formalized a three-coordinate counterexample to the cone converse, thereby refuting the conjunction.",
+        "revision": "f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
+        "sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40"
+      },
+      "state": "preparing",
+      "target_digest": "808522677638034277a414f700149ddf33a37b6bdc1ba6eb6b76619d20ffac46"
+    }
+  }
 }
