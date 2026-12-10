@@ -24,6 +24,30 @@
           "value": "该问题考察多面性与逐坐标乘法的封闭性能否刻画由同一个复矩阵对角化所得到的可行谱集。多胞体情形还要求所得矩阵为行随机矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The source positive-integer convention excludes dimension zero and makes the finite-intersection count positive. Nonzero normals and weak inequalities preserve closed half-spaces and allow lower-dimensional sets. Both branches retain the original domain and exact equality.",
+        "correspondence": {
+          "conclusion": "Each implication asks for existence of an invertible complex matrix of the same square size with exact equality to the corresponding spectral region. For the polytope region, the row-stochastic equation accompanies entrywise nonnegativity.",
+          "correspondence": "The frozen English statement and assumptions exactly occur in README.md and agree with the decoded publication. The bilingual content gives the same conditions, and each of the two conclusions is present in wishpool_target_prop.",
+          "definitions": "Section 2 on positive natural sizes, complex vectors, diagonal matrices, Hadamard multiplication and nonnegativity, §3.1 on real half-spaces and polyhedral regions, and Definition 4.1 on both spectral regions are implemented by the checked Lean definitions.",
+          "hypotheses": "The domain is any positive dimension and any subset of its complex coordinate space. Each branch assumes the corresponding polyhedral property and pairwise coordinatewise multiplicative closure. Each defining half-space has nonzero normal and real offset.",
+          "reviewer": "site-review-W0Ih78OcRNZKT2dobPrwD8jofjGwvDXmJIaMfP27nxY",
+          "scope": "The fixed target is an open-question registration for the conjunction of the affirmative converses in arXiv v4. The fixed upstream refutation establishes its negation via the cone branch. Conjecture 9.2 is a distinct question.",
+          "source_statement": "The original Question 9.1 asks the two converses together in parenthetical notation immediately after the forward results, in §9, p. 27 of the fixed arXiv v4 text. Both affirmative branches are included in the frozen statement."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Complex.Order and Mathlib.LinearAlgebra.Matrix.NonsingularInverse. Its seven declarations agree with the pinned upstream definitions and claim after renaming. The fixed source review covers their mathematical meaning, with elaboration and proof verification delegated to the service and topic CI.",
+        "domains": "Lean natural n is restricted to 0 < n, finite complex coordinates are Fin n → ℂ, square diagonalizers are Matrix (Fin n) (Fin n) ℂ, and affine offsets are real. The underlying complex space is interpreted as a real normed vector space for the geometry.",
+        "evidence": {
+          "audit_sha256": "212ca64e7f20dc71181a40be05897c183788c1a143534d8c5badc5299b4600e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55cb500eceae98993af67c59eb617af2a72fb72422e250815e62d4deada3dd4f"
+        },
+        "nonvacuity": "The source geometric predicates have concrete instances without any strengthened premise. The upstream refutation uses an explicit nonempty Hadamard-closed polyhedral cone in three complex coordinates, and the all-ones singleton gives a Hadamard-closed polytope.",
+        "preparer": "site-publication-f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
+        "reviewer": "site-review-W0Ih78OcRNZKT2dobPrwD8jofjGwvDXmJIaMfP27nxY",
+        "source_sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40",
+        "target_digest": "808522677638034277a414f700149ddf33a37b6bdc1ba6eb6b76619d20ffac46"
+      },
       "source": {
         "authors": [
           "Charles R. Johnson",
@@ -35,7 +59,7 @@
         "revision": "f606ae412dd51e5ce27b2680c1c82ea5b1b90ac7",
         "sha256": "b5e632d194d4580404ac4c8e6fe61769bb217f6ab3502b5acc3bc274e37a9d40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "808522677638034277a414f700149ddf33a37b6bdc1ba6eb6b76619d20ffac46"
     }
   }
